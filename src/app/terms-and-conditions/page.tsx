@@ -34,7 +34,7 @@ export default function TermsAndConditionsPage() {
     <PolicyLayout
       title="Terms and Conditions"
       description="Please read these terms before enrolling in our online ICT classes or purchasing a programme."
-      lastUpdated="3 November 2026"
+      lastUpdated="9 November 2026"
       sections={SECTIONS}
     >
       <StructuredData data={legalPageJsonLd("Terms and Conditions", "/terms-and-conditions")} />
@@ -79,6 +79,7 @@ export default function TermsAndConditionsPage() {
         </p>
         <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
           <h3 className="font-semibold text-slate-900">{PLAN.name}</h3>
+          <p className="mt-2 font-medium">{PLAN.enrolmentMessage}</p>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
             <li>A {PLAN.durationDays}-day programme for O/L ICT students at different learning levels.</li>
             <li>{PLAN.shortNotes} short notes, special theory sessions, and discussion of the past {PLAN.pastPaperYears} years of papers and exam-target questions.</li>

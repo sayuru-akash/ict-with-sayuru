@@ -21,8 +21,8 @@ Preserve these decisions unless the user explicitly changes them:
 - Both **A/L and O/L** must remain represented in programme cards, enrolment and course metadata.
 - Reviews were replaced with the owner-supplied 15 entries. Keep each name, city and quote exactly as supplied, including references to CCA, data study and internships. Use a general learning-experiences heading; do not relabel these as verified A/L-specific experiences.
 - The student results section and its navigation links stay removed. `Results.tsx` and `public/results/results.json` remain unused source/data; do not reintroduce them or delete them as incidental cleanup.
-- The class cards are ordered: O/L 20 Day Plan, 2027 A/L, 2028 A/L, general O/L. The 2026 A/L card and published A/L schedules were removed at the owner's request. Regular A/L and O/L cards use WhatsApp timetable enquiries.
-- The O/L 20 Day Plan details come from the owner's poster: 20 days, Rs. 3,000 total fee, 8 short notes, special theory sessions and 5 years of past-paper practice. Keep these in `src/lib/programmes.ts`. The campaign registration URL is `https://wa.link/1qdj47`; the timed promotion, hero registration notice and programme popup share `OL_TWENTY_DAY_PLAN.registrationUrl`. Do not invent a starting date, timetable, payment method, guaranteed grade, or physical materials delivery.
+- As of 9 November 2026, the class cards are ordered: featured 2027 A/L (enrolment open), 2028 A/L, general O/L, then the O/L 20 Day Plan (fully booked). The 2026 A/L card and published A/L schedules were removed at the owner's request. Regular A/L and O/L cards use WhatsApp timetable enquiries.
+- The O/L 20 Day Plan details come from the owner's poster: 20 days, Rs. 3,000 total fee, 8 short notes, special theory sessions and 5 years of past-paper practice. Keep these in `src/lib/programmes.ts`. The O/L batch is fully booked and registration is closed. Its previous `https://wa.link/1qdj47` link is retired from live pages. Keep its facts readable, its offer marked `SoldOut`, and its registration CTA absent. The current hero notice, timed popup, featured class and A/L page use `AL_2027.registrationUrl`, a prepared WhatsApp enquiry for 2027. Do not invent a starting date, timetable, payment method, guaranteed grade, or physical materials delivery.
 - Owner-approved copy uses LMS for recording access and System for payments. Payment verification is stated as within 2 days. The refund policy uses a 3-day change-of-mind cancellation window and a 3-working-day review target; bank/provider settlement timing and mandatory consumer rights remain separate.
 - Preserve approved Sinhala/English copy, counts, schedules, legal terms and marketing claims when the task does not authorize changing them. Report inconsistencies instead of silently rewriting owner decisions.
 - Use plain punctuation in new user-facing writing. Avoid en dashes and em dashes.
@@ -124,7 +124,7 @@ The root page is a server entry; the landing composition and interactive section
 - Preserve Sayuru's face, age, expression, skin tone and likeness when editing or generating imagery. Inspect the result. Do not assert that a generated portrait is pixel-identical to its reference.
 - Keep AVIF/WebP `srcSet`, `sizes`, intrinsic dimensions and the hero preload consistent when changing portrait assets.
 - Preserve the SA monogram, app icons, local fonts, font licenses, TGS illustrations and player unless the task changes them. Do not hotlink replacement assets or remove runtime-critical files as cleanup.
-- The programme ad uses the generated `20-day-plan-promo` AVIF/WebP illustration. Its generation prompt and asset details are in `docs/assets/20-day-plan-promotion.md`. Keep factual copy in HTML and preserve transparency.
+- The current 2027 A/L ad uses the existing responsive hero portrait with an HTML year/title and enrolment CTA. See `docs/assets/2027-al-promotion.md`. The generated `20-day-plan-promo` artwork remains on the closed plan detail page; its original prompt is retained in `docs/assets/20-day-plan-promotion.md`. Preserve both asset sets.
 - Capture real UI screenshots after fonts, images and relevant animations settle. Wait for the teacher terminal's complete presentation when documenting it.
 - Requested documentation screenshots belong in `docs/screenshots/`. Temporary QA captures, logs and scripts belong outside the repository unless the user requests committed artifacts.
 - Manifest screenshots are separate `public/screenshots/` assets. Keep their actual dimensions, manifest declarations and icon sizes in agreement.
@@ -133,7 +133,7 @@ The root page is a server entry; the landing composition and interactive section
 ### SEO and metadata
 
 - Read `docs/SEO.md` for intent mapping, confirmed facts, retained SEO tradeoffs and post-deployment checks. `lib/learning-pages.ts` owns the detail page copy; keep it server-side. The small `lib/routes.ts` path list is safe to share with the client promotion.
-- The owner reaffirmed on 5 November 2026 that the full automatic campaign ad must stay. Preserve it and its campaign URL on all public pages. Do not introduce crawler/referrer-specific hiding to claim an SEO improvement.
+- The owner reaffirmed on 5 November 2026 that a full automatic campaign ad must stay, and switched the campaign to 2027 A/L on 9 November. Preserve the four-second full popup on public pages and its current `AL_2027.registrationUrl`. Do not introduce crawler/referrer-specific hiding to claim an SEO improvement.
 - Navigation from inner pages must use actual `/#section` hrefs so it works and can be crawled without JavaScript. Preserve in-page smooth scrolling on the homepage.
 
 - Use `pageMetadata` and `SITE.url` for public route metadata. Keep titles/descriptions specific to the page and canonical/social URLs absolute.
@@ -164,7 +164,7 @@ The root page is a server entry; the landing composition and interactive section
 | Programme / contact / content | Check visible text and matching metadata/links; preserve unrelated fixtures and verify affected interactions |
 | Dependencies / deploy config | Fresh `npm ci`, lint, typecheck, build, production HTTP/SEO smoke and appropriately scoped audits |
 
-The automatic promotion uses the session key `sayuru:20-day-plan-promotion:v1`. Test fresh-session timing, dismissal and no-repeat behavior; seed this key to `shown` when checking unrelated dialogs. Keep its overlay above cookie consent.
+The automatic promotion uses the session key `sayuru:2027-al-promotion:v1`. The old `sayuru:20-day-plan-promotion:v1` key must not suppress this new campaign. Test fresh-session timing, dismissal and no-repeat behavior; seed this key to `shown` when checking unrelated dialogs. Keep its overlay above cookie consent.
 
 There is no dedicated unit/E2E runner in the repository. `check:seo` is an HTTP contract check, not browser coverage or proof of mail delivery, live indexing, ranking or provider integration.
 

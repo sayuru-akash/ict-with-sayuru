@@ -1,6 +1,6 @@
 # Search visibility plan
 
-Reviewed on 5 November 2026. Target site: <https://ict.sayuru.me>.
+Campaign availability updated on 9 November 2026; the original SEO audit was completed on 5 November 2026. Target site: <https://ict.sayuru.me>.
 
 The objective is qualified organic enquiries for ICT classes in Sri Lanka and recognition of Sayuru Amarasinghe's name. First position is an ambition, not an outcome a code change can guarantee. No keyword-volume, Search Console, backlink or ranking dataset was available for this audit.
 
@@ -9,9 +9,9 @@ The objective is qualified organic enquiries for ICT classes in Sri Lanka and re
 | Search intent | Destination | Information visitors can find |
 | --- | --- | --- |
 | ICT classes Sri Lanka, online ICT classes, ICT පන්ති | `/` | A/L and O/L choices, teacher, experiences, current class enquiries |
-| A/L ICT classes online, 2027 A/L ICT, 2028 A/L ICT, උසස් පෙළ ICT | `/al-ict` | Exam years, theory/revision/paper approach, timetable and fee enquiries |
+| A/L ICT classes online, 2027 A/L ICT, 2028 A/L ICT, උසස් පෙළ ICT | `/al-ict` | Open 2027 enrolment, retained 2028 enquiries, theory/revision/paper approach, timetable and fee enquiries |
 | O/L ICT classes online, සාමාන්‍ය පෙළ ICT | `/ol-ict` | Regular class enquiries, comparison with the focused plan, revision guidance |
-| O/L ICT 20 Day Plan, 20 Day F to A Plan | `/ol-20-day-plan` | Duration, Rs. 3,000 full fee, 8 notes, 5 years of papers, campaign registration |
+| O/L ICT 20 Day Plan, 20 Day F to A Plan | `/ol-20-day-plan` | Fully booked status, retained duration/fee/materials, closed registration and current class alternatives |
 | Sayuru Amarasinghe, Sayuru ICT, සයුරු අමරසිංහ | `/about-sayuru-amarasinghe` | Stated qualifications, ongoing MSc, professional role, teaching and contacts |
 | Best ICT class in Sri Lanka | Homepage and relevant programme page | Help the visitor assess programme fit using real information; don't manufacture an independent ranking |
 
@@ -33,9 +33,13 @@ These are intent targets, not measured keyword rankings or separate pages for ev
 
 `Course` is descriptive schema. It does not promise a Google rich result. This implementation does not add a course-list carousel or use the retired Course Info feature as a ranking tactic.
 
+## Current campaign and booking state
+
+On 9 November 2026 the owner marked the O/L 20 Day Plan **fully booked** and moved the promotion to **2027 A/L ICT enrolment**. The new portrait-led popup, hero notice, featured first class and A/L page share `AL_2027.registrationUrl`. The old campaign URL is no longer published. The plan remains indexable with explicit closed status and `https://schema.org/SoldOut` offer availability. Its confirmed fee and materials remain readable. No A/L fee, start date, schedule, capacity or countdown was invented.
+
 ## Retained owner decisions
 
-The automatic illustrated 20 Day Plan ad still opens after four seconds, once per session, on all public pages. The owner explicitly chose to keep the full ad on 5 November 2026 after being offered a compact alternative. Its artwork, WhatsApp destination and reopening button are preserved. Google recommends smaller banners that leave content accessible, so the automatic overlay is a known page-experience tradeoff. Do not hide it only from crawlers or search visitors.
+The automatic campaign ad opens after four seconds, once per session, on all public pages. The owner explicitly chose to keep the full ad on 5 November 2026 after being offered a compact alternative. Its full-popup behavior and reopening control are preserved; its content and WhatsApp destination now follow the 2027 A/L campaign. Google recommends smaller banners that leave content accessible, so the automatic overlay is a known page-experience tradeoff. Do not hide it only from crawlers or search visitors.
 
 The existing Sinhala number-one headline is owner-approved marketing copy. It is not evidence of first position in Google or an independently audited national ranking. Do not extend it into invented awards or structured-data claims.
 
@@ -55,7 +59,7 @@ Read-only requests on 5 November 2026 confirmed:
 | `sitemap.xml` | The four previous public pages |
 | Unknown URL | HTTP 404 and `noindex` |
 
-This confirms basic serving behavior, not Google indexing, rich-result eligibility or rankings. The repository's new pages require deployment before Google can see them.
+This confirms basic serving behavior, not Google indexing, rich-result eligibility or rankings. This is the pre-SEO-update baseline. Later repository changes require deployment before Google can see them.
 
 ## Publish and validate
 
@@ -116,6 +120,7 @@ Real captures are in `docs/screenshots/seo-programme-page.png` and `docs/screens
 
 Guidance consulted on 5 November 2026:
 
+- [Schema.org SoldOut availability](https://schema.org/SoldOut)
 - [Google Search Essentials](https://developers.google.com/search/docs/essentials)
 - [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)
 - [Helpful, reliable, people-first content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)

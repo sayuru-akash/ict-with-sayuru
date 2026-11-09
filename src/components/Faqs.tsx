@@ -1,7 +1,6 @@
 "use client";
 
 import { SITE } from "@/lib/site";
-import { OL_TWENTY_DAY_PLAN as PLAN } from "@/lib/programmes";
 import { useId, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, ChevronDown, MessageCircle } from "lucide-react";
@@ -45,10 +44,10 @@ const FAQS_DATA: FaqItem[] = [
       "WhatsApp මගින් සෘජුවම අපිව සම්බන්ධ කරගත හැක - පිටුවේ පහළම තියෙන WhatsApp button එකෙන් කෙටි පණිවිඩයක් යවන්න.",
   },
   {
-    tag: "20 Day Plan",
-    question: "O/L ICT 20 Day Plan එකේ ඇතුළත් වෙන්නේ මොනවාද?",
+    tag: "2027 A/L",
+    question: "2027 A/L ICT පන්තියට ලියාපදිංචි වෙන්නේ කොහොමද?",
     answer:
-      `දින ${PLAN.durationDays}ක වැඩපිළිවෙළට කෙටි සටහන් පොත් ${PLAN.shortNotes}ක්, විශේෂ Theory පාඩම් සාකච්ඡා සහ පසුගිය වසර ${PLAN.pastPaperYears}ක Past Papers හා විභාග ඉලක්ක ප්‍රශ්න සාකච්ඡා ඇතුළත් වේ. සම්පූර්ණ ගාස්තුව රු. ${PLAN.fee.toLocaleString("en-LK")}යි. වැඩි විස්තර සහ ලියාපදිංචිය සඳහා Online Classes කොටසේ View 20 Day Plan button එක තෝරන්න.`,
+      "2027 A/L ICT පන්තිය සඳහා ලියාපදිංචිය දැන් විවෘතයි. Online Classes කොටසේ Enrol for 2027 button එකෙන් WhatsApp පණිවිඩයක් යවන්න. කාලසටහන, ගාස්තු සහ සම්බන්ධ වීමේ විස්තර අපෙන් ලබාගත හැක. O/L 20 Day Plan වැඩපිළිවෙළේ සියලුම ආසන පිරී ඇති බැවින් එහි ලියාපදිංචිය අවසන්.",
   },
 ];
 

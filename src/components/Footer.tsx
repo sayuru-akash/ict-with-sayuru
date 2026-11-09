@@ -147,9 +147,9 @@ export function InstallAppButton({ className }: { className?: string }) {
 
 const FOOTER_NAVIGATION = [
   { href: "#programmes", label: "A/L & O/L Programmes" },
-  { href: "/al-ict", label: "A/L ICT Classes" },
+  { href: "/al-ict", label: "2027 A/L ICT Classes" },
   { href: "/ol-ict", label: "O/L ICT Classes" },
-  { href: "/ol-20-day-plan", label: "20 Day F to A Plan" },
+  { href: "/ol-20-day-plan", label: "20 Day Plan (Fully booked)" },
   { href: "/about-sayuru-amarasinghe", label: "About Sayuru Amarasinghe" },
   { href: "#testimonials", label: "Reviews" },
   { href: "#faqs", label: "FAQs" },

@@ -1,5 +1,5 @@
 import { SITE } from "@/lib/site";
-import { OL_TWENTY_DAY_PLAN as PLAN } from "@/lib/programmes";
+import { AL_2027, OL_TWENTY_DAY_PLAN as PLAN } from "@/lib/programmes";
 
 export type LearningPage = {
   path: string;
@@ -26,25 +26,24 @@ export const LEARNING_PAGES: LearningPage[] = [
   {
     path: "/al-ict",
     label: "A/L ICT classes",
-    title: "A/L ICT Classes Online in Sri Lanka | Sayuru Amarasinghe",
+    title: "2027 A/L ICT Enrolment Open | Sayuru Amarasinghe",
     description:
-      "Explore 2027 and 2028 A/L ICT online classes with Sayuru Amarasinghe in Sri Lanka. Theory, revision and past-paper practice. Contact us for the timetable.",
-    heading: "Online A/L ICT Classes in Sri Lanka",
-    sinhala:
-      "2027 සහ 2028 උසස් පෙළ ICT පන්ති, සයුරු අමරසිංහ සමඟ මුළු දිවයිනටම online.",
+      "Enrol in 2027 A/L ICT online classes with Sayuru Amarasinghe in Sri Lanka. Theory, revision and past-paper practice. Contact us for fees and the timetable.",
+    heading: "2027 A/L ICT Online Classes",
+    sinhala: "2027 උසස් පෙළ ICT සඳහා සයුරු අමරසිංහ සමඟ දැන් ලියාපදිංචි වන්න.",
     intro:
-      "Prepare for G.C.E. Advanced Level Information and Communication Technology with Sayuru Amarasinghe. Online A/L ICT classes bring theory, revision and past-paper practice together for students joining from across Sri Lanka.",
+      "Enrolment is open for 2027 G.C.E. A/L ICT online classes with Sayuru Amarasinghe. Build your examination preparation through theory, revision and past-paper practice, joining from anywhere in Sri Lanka.",
     facts: [
-      { label: "Exam years", value: "2027 & 2028" },
+      { label: "Featured intake", value: "2027 A/L · Enrolment open" },
       { label: "Format", value: "Online" },
       { label: "Focus", value: "Theory, revision & papers" },
     ],
     level: "G.C.E. Advanced Level",
     sections: [
       {
-        title: "Choose your A/L exam-year class",
+        title: "Join the 2027 A/L ICT online class",
         paragraphs: [
-          "The current A/L class enquiries are for the 2027 and 2028 examinations. Tell us your exam year and whether you are starting theory or looking for revision support, so we can discuss the appropriate class with you.",
+          "Our current enrolment focus is the 2027 A/L ICT class. Contact us with your exam year and learning needs to receive the timetable, fees and joining instructions. If you are preparing for 2028, class enquiries remain available separately.",
           "Contact us for the current timetable, joining instructions and fees before registering. A timetable is not published here because the details should be confirmed for your exam-year group.",
         ],
       },
@@ -67,7 +66,7 @@ export const LEARNING_PAGES: LearningPage[] = [
       {
         question: "Are there 2027 and 2028 A/L ICT classes?",
         answer:
-          "Both exam years are listed for online class enquiries. Contact us with your exam year to confirm the current timetable and enrolment details.",
+          "Enrolment is open for 2027 A/L ICT. You can also enquire about 2028 classes. Contact us with your exam year to confirm the timetable and joining details.",
       },
       {
         question: "Can I join from outside Colombo?",
@@ -80,26 +79,24 @@ export const LEARNING_PAGES: LearningPage[] = [
           "Contact us for the fee for your chosen A/L class. The Rs. 3,000 fee advertised for the O/L 20 Day Plan is specific to that programme.",
       },
     ],
-    enquiry: enquiry(
-      "I would like the 2027 or 2028 A/L ICT online class details, fees and timetable.",
-    ),
-    cta: "Contact us about A/L ICT",
+    enquiry: AL_2027.registrationUrl,
+    cta: "Enrol for 2027 on WhatsApp",
   },
   {
     path: "/ol-ict",
     label: "O/L ICT classes",
     title: "O/L ICT Classes Online in Sri Lanka | Sayuru Amarasinghe",
     description:
-      "Learn about online O/L ICT classes with Sayuru Amarasinghe in Sri Lanka. Explore regular class enquiries and the 20 Day Plan, then contact us to join.",
+      "Learn about online O/L ICT classes with Sayuru Amarasinghe in Sri Lanka. Contact us about regular classes. The current 20 Day Plan batch is fully booked.",
     heading: "Online O/L ICT Classes in Sri Lanka",
     sinhala:
       "සාමාන්‍ය පෙළ ICT ඉගෙනගන්න, සයුරු අමරසිංහ සමඟ මුළු දිවයිනටම online පන්ති.",
     intro:
-      "Explore G.C.E. Ordinary Level Information and Communication Technology classes with Sayuru Amarasinghe. Choose between an enquiry about regular O/L ICT lessons and the focused 20 Day Plan for examination preparation.",
+      "Explore G.C.E. Ordinary Level Information and Communication Technology classes with Sayuru Amarasinghe. Contact us about regular O/L ICT lessons. The current 20 Day Plan batch is fully booked and closed for registration.",
     facts: [
       { label: "Exam level", value: "G.C.E. O/L ICT" },
       { label: "Format", value: "Online" },
-      { label: "Options", value: "Regular classes & 20 Day Plan" },
+      { label: "20 Day Plan", value: PLAN.statusLabel },
     ],
     level: "G.C.E. Ordinary Level",
     sections: [
@@ -111,10 +108,10 @@ export const LEARNING_PAGES: LearningPage[] = [
         ],
       },
       {
-        title: "A focused option: the O/L 20 Day Plan",
+        title: "O/L 20 Day Plan: fully booked",
         paragraphs: [
           `The ${PLAN.campaignName} is a separate ${PLAN.durationDays}-day programme. It includes ${PLAN.shortNotes} short notes, special theory sessions and discussion of ${PLAN.pastPaperYears} years of past papers and exam-target questions. The full programme fee is Rs. ${PLAN.fee.toLocaleString("en-LK")}.`,
-          "Read the dedicated plan page to compare the inclusions with your revision needs. Contact us through the programme registration link to confirm the upcoming schedule. The programme name describes its study goal; an individual examination grade depends on the student's preparation and performance.",
+          "The current batch is fully booked and registration is closed. You can still read the plan details or contact us about regular O/L lessons. The programme name describes its study goal; an individual examination grade depends on the student's preparation and performance.",
         ],
       },
       {
@@ -138,7 +135,7 @@ export const LEARNING_PAGES: LearningPage[] = [
       {
         question: "I am still learning the basics. Can I ask about the plan?",
         answer:
-          "The 20 Day Plan is designed for students at different learning levels. Share the areas you find difficult when enquiring and confirm whether its schedule suits your preparation.",
+          "The 20 Day Plan was designed for students at different learning levels, but this batch is now fully booked. Contact us about regular O/L ICT classes and share the areas where you need support.",
       },
     ],
     enquiry: enquiry(
@@ -149,11 +146,12 @@ export const LEARNING_PAGES: LearningPage[] = [
   {
     path: "/ol-20-day-plan",
     label: "O/L 20 Day Plan",
-    title: "O/L ICT 20 Day F to A Plan | Sayuru Amarasinghe",
-    description: `Prepare for O/L ICT with Sayuru Amarasinghe's ${PLAN.durationDays} Day F to A Plan: ${PLAN.shortNotes} short notes, special theory and ${PLAN.pastPaperYears} years of past papers. Rs. 3,000 for the full programme.`,
+    title: "O/L ICT 20 Day Plan Fully Booked | Sayuru Amarasinghe",
+    description: `The O/L ICT ${PLAN.durationDays} Day F to A Plan with Sayuru Amarasinghe is fully booked. Registration is closed. Read the programme details and explore current ICT classes.`,
     heading: "O/L ICT 20 Day F to A Plan",
-    sinhala: "දින 20ක වැඩපිළිවෙළක් ඔස්සේ O/L ICT විභාගයට සූදානම් වෙන්න.",
-    intro: `The ${PLAN.campaignName} is Sayuru Amarasinghe's focused O/L ICT examination-preparation programme. It brings short notes, special theory discussions and past-paper practice into a ${PLAN.durationDays}-day study plan for students at different learning levels.`,
+    sinhala:
+      "මෙම O/L ICT දින 20 වැඩපිළිවෙළේ සියලුම ආසන පිරී ඇත. ලියාපදිංචිය අවසන්.",
+    intro: `This batch is fully booked and registration is closed. The ${PLAN.campaignName} is Sayuru Amarasinghe's focused O/L ICT examination-preparation programme. It brings short notes, special theory discussions and past-paper practice into a ${PLAN.durationDays}-day study plan for students at different learning levels.`,
     facts: [
       { label: "Duration", value: `${PLAN.durationDays} days` },
       {
@@ -173,10 +171,10 @@ export const LEARNING_PAGES: LearningPage[] = [
         ],
       },
       {
-        title: "Fee, duration and registration",
+        title: "Fee, duration and booking status",
         paragraphs: [
-          `The full programme fee is Rs. ${PLAN.fee.toLocaleString("en-LK")} for the ${PLAN.durationDays}-day plan. Use the registration button on this page to contact us through the programme's WhatsApp link.`,
-          "Ask for the upcoming start date, session timetable, joining instructions and material-access details before payment. This page does not publish a start date or a daily timetable. Confirm those details directly so you can plan your study time.",
+          `The full programme fee is Rs. ${PLAN.fee.toLocaleString("en-LK")} for the ${PLAN.durationDays}-day plan. This batch is fully booked and no new registrations are being accepted.`,
+          "The details on this page are retained for reference. Explore the current online class options if you are looking for an available programme, or contact us about regular O/L ICT lessons.",
         ],
       },
       {
@@ -190,25 +188,25 @@ export const LEARNING_PAGES: LearningPage[] = [
     questions: [
       {
         question: "How much does the full 20 Day Plan cost?",
-        answer: `The full programme fee is Rs. ${PLAN.fee.toLocaleString("en-LK")}. Confirm the payment and joining instructions through the registration link before paying.`,
+        answer: `The full programme fee is Rs. ${PLAN.fee.toLocaleString("en-LK")}. This batch is fully booked and registration is closed.`,
       },
       {
         question: "What materials and practice are included?",
         answer: `The plan includes ${PLAN.shortNotes} short notes, special theory sessions, ${PLAN.pastPaperYears} years of past-paper discussion and examination-target questions.`,
       },
       {
-        question: "When does the programme start?",
+        question: "Can I still register for this batch?",
         answer:
-          "Contact us through the programme's WhatsApp registration link for the upcoming start date and timetable. No specific start date is published on this page.",
+          "No. This batch is fully booked and registration is closed. Contact us about regular O/L ICT classes or explore the current class options.",
       },
       {
         question: "Is this only for students with a strong ICT foundation?",
         answer:
-          "The programme is designed for students at different learning levels. Share your current learning needs with us and confirm that you can follow the planned sessions.",
+          "The programme was designed for students at different learning levels. This batch is now fully booked; contact us about current O/L ICT learning options.",
       },
     ],
-    enquiry: PLAN.registrationUrl,
-    cta: "Register on WhatsApp",
+    enquiry: "/#flow",
+    cta: "Explore current ICT classes",
   },
   {
     path: "/about-sayuru-amarasinghe",
@@ -239,7 +237,7 @@ export const LEARNING_PAGES: LearningPage[] = [
       {
         title: "ICT teaching for A/L and O/L students",
         paragraphs: [
-          "The online classes cover two distinct examination levels: G.C.E. Advanced Level ICT and G.C.E. Ordinary Level ICT. Current A/L enquiries are available for the 2027 and 2028 exam years. O/L students can ask about regular lessons or the separate 20 Day Plan.",
+          "The online classes cover two distinct examination levels: G.C.E. Advanced Level ICT and G.C.E. Ordinary Level ICT. Enrolment is open for 2027 A/L ICT, with 2028 class enquiries also available. O/L students can ask about regular lessons. The separate 20 Day Plan batch is fully booked.",
           "The learning approach brings together theory, revision and paper practice. Read the relevant programme page for its published details, and contact us to discuss the timetable and registration process for your chosen class.",
         ],
       },
@@ -255,7 +253,7 @@ export const LEARNING_PAGES: LearningPage[] = [
       {
         question: "Which ICT classes does Sayuru Amarasinghe teach?",
         answer:
-          "Online A/L and O/L ICT classes for students across Sri Lanka, including A/L class enquiries for 2027 and 2028 and the O/L 20 Day Plan.",
+          "Online A/L and O/L ICT classes for students across Sri Lanka, with enrolment open for 2027 A/L and enquiries available for 2028 A/L and regular O/L classes. The O/L 20 Day Plan batch is fully booked.",
       },
       {
         question: "How can I contact the class team?",

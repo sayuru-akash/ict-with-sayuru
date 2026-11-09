@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 import { OL_TWENTY_DAY_PLAN as PLAN } from "@/lib/programmes";
 
 export const HOME_TITLE = "ICT Classes Sri Lanka | Sayuru Amarasinghe | A/L & O/L පන්ති";
-export const HOME_DESCRIPTION = "Sri Lanka පුරා A/L සහ O/L ICT online පන්ති සයුරු අමරසිංහ සමඟ. 2027/2028 A/L, O/L සහ 20 Day Plan. Explore classes, theory, revision and past-paper practice.";
+export const HOME_DESCRIPTION = "Sri Lanka පුරා A/L සහ O/L ICT online පන්ති සයුරු අමරසිංහ සමඟ. 2027 A/L enrolment open. Explore theory, revision and past-paper practice.";
 const SOCIAL_IMAGE = "/images/sayuru-amarasinghe-social.webp";
 
 export function pageMetadata(title: string, description: string, path: string, locale = "en_LK"): Metadata {
@@ -104,8 +104,8 @@ export const HOME_JSON_LD = {
       mainEntity: [{ "@id": `${SITE.url}/al-ict#course` }, { "@id": `${SITE.url}/ol-ict#course` }],
     },
     ...[
-      { id: "al-ict", name: "G.C.E. A/L ICT Online Classes", level: "G.C.E. Advanced Level", description: "Online A/L ICT theory, revision and past-paper classes with Sayuru Amarasinghe for 2027 and 2028 students in Sri Lanka. Enquire about the timetable." },
-      { id: "ol-ict", name: "G.C.E. O/L ICT Online Classes", level: "G.C.E. Ordinary Level", description: `Online O/L ICT classes with Sayuru Amarasinghe, including the ${PLAN.durationDays} Day Plan with ${PLAN.shortNotes} short notes, special theory sessions and ${PLAN.pastPaperYears} years of past-paper practice. Full 20 Day Plan fee: Rs. ${PLAN.fee.toLocaleString("en-LK")}.` },
+      { id: "al-ict", name: "G.C.E. A/L ICT Online Classes", level: "G.C.E. Advanced Level", description: "Online A/L ICT theory, revision and past-paper classes with Sayuru Amarasinghe for 2027 and 2028 students in Sri Lanka. Enrolment is open for 2027; contact us for the timetable." },
+      { id: "ol-ict", name: "G.C.E. O/L ICT Online Classes", level: "G.C.E. Ordinary Level", description: `Online O/L ICT classes with Sayuru Amarasinghe, including the ${PLAN.durationDays} Day Plan with ${PLAN.shortNotes} short notes, special theory sessions and ${PLAN.pastPaperYears} years of past-paper practice. The 20 Day Plan batch is fully booked; registration is closed. Advertised fee: Rs. ${PLAN.fee.toLocaleString("en-LK")}.` },
     ].map(course => ({
       "@type": "Course", "@id": `${SITE.url}/${course.id}#course`, url: `${SITE.url}/${course.id}`,
       name: course.name, description: course.description, educationalLevel: course.level,
@@ -162,7 +162,7 @@ export function learningPageJsonLd(page: LearningPage) {
         hasCourseInstance: {
           "@type": "CourseInstance", courseMode: "online", instructor: { "@id": personId },
         },
-        ...(page.isPlan ? { offers: { "@type": "Offer", price: PLAN.fee, priceCurrency: "LKR", url: PLAN.registrationUrl } } : {}),
+        ...(page.isPlan ? { offers: { "@type": "Offer", price: PLAN.fee, priceCurrency: "LKR", availability: "https://schema.org/SoldOut", url } } : {}),
       }]),
     ],
   };

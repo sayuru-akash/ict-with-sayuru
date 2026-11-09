@@ -1,5 +1,7 @@
 # 20 Day F to A Plan promotion artwork
 
+Historical campaign: the batch became fully booked on 9 November 2026. The current popup is [2027 A/L enrolment](2027-al-promotion.md). This illustration remains on the closed plan detail page; its registration CTA has been retired.
+
 Generated on 3 November 2026 with the built-in image-generation tool. No CLI/API fallback, reference portrait or face editing was used.
 
 The original generated image is 1536 × 1024 pixels with transparency. The website uses optimized transparent derivatives:
@@ -11,7 +13,7 @@ The original generated image is 1536 × 1024 pixels with transparency. The websi
 | `public/images/20-day-plan-promo-480.webp` | 480 × 320 | 32,216 |
 | `public/images/20-day-plan-promo.webp` | 960 × 640 | 78,144 |
 
-The illustration is decorative. Programme name, duration, inclusions, price and registration URL remain HTML/data from `src/lib/programmes.ts`. Do not bake campaign copy into the artwork or add generated people.
+The illustration is decorative. Programme name, duration, inclusions, price and booking status remain HTML/data from `src/lib/programmes.ts`. Do not bake campaign copy into the artwork or add generated people.
 
 ## Final generation prompt
 

@@ -37,7 +37,7 @@ A responsive, bilingual ICT tuition website with A/L and O/L programmes, online 
 
 ## Screenshots
 
-Real browser captures of the local production build, refreshed on **1 November 2026**, with the homepage, teacher profile, online classes, student reviews, FAQs and campaign promotion updated on **3 November 2026**. Programme detail page captures were added on **5 November 2026**. Documentation images live in [`docs/screenshots/`](docs/screenshots/); the separate `public/screenshots/` images are used by the web manifest.
+Real browser captures of the local production build, refreshed on **1 November 2026**, with the homepage, teacher profile, online classes, student reviews, FAQs and campaign promotion updated on **3 November 2026**. Programme detail pages were added on **5 November 2026**; campaign, programme, class, FAQ and affected mobile captures were refreshed on **9 November 2026**. Documentation images live in [`docs/screenshots/`](docs/screenshots/); the separate `public/screenshots/` images are used by the web manifest.
 
 ### A/L and O/L programmes
 
@@ -45,7 +45,14 @@ Real browser captures of the local production build, refreshed on **1 November 2
 
 ### Searchable programme pages
 
-![Dedicated O/L ICT 20 Day Plan page with programme facts and registration](docs/screenshots/seo-programme-page.png)
+![2027 A/L ICT enrolment page with teacher information and WhatsApp joining link](docs/screenshots/2027-al-class.png)
+
+<details>
+<summary><strong>Fully booked O/L plan reference</strong></summary>
+
+![O/L 20 Day Plan with fully booked status and retained programme details](docs/screenshots/seo-programme-page.png)
+
+</details>
 
 <details>
 <summary><strong>Mobile A/L ICT detail page</strong></summary>
@@ -80,9 +87,16 @@ The supplied square graduation photo sits beside an animated terminal displaying
 
 ### Campaign popup promotion
 
-The generated study illustration sits beside live programme details in a dismissible popup. It appears after four seconds on public pages, once per session, and can be reopened with the floating campaign button.
+The 2027 A/L enrolment ad pairs Sayuru’s portrait with clear programme details in a dismissible popup. It appears after four seconds on public pages, once per session, and can be reopened with the floating campaign button.
 
-![20 Day F to A Plan popup with generated artwork, price and WhatsApp registration](docs/screenshots/20-day-plan-promotion.png)
+![2027 A/L ICT enrolment popup using Sayuru’s portrait](docs/screenshots/2027-al-promotion.png)
+
+<details>
+<summary><strong>Mobile campaign popup</strong></summary>
+
+<img src="docs/screenshots/2027-al-promotion-mobile.png" alt="2027 enrolment popup on a 390 pixel mobile screen" width="280" />
+
+</details>
 
 ### Student reviews
 
@@ -92,9 +106,11 @@ The 15 supplied reviews keep their original wording, student names and cities. S
 
 ### Online classes
 
-Every public page highlights the campaign in a popup ad after four seconds, once per browsing session. The floating “20 Day F to A Plan” button can reopen it at any time. It waits while another dialog is open or a form field is being edited. The ad, hero registration notice and plan popup all link to [the campaign registration URL](https://wa.link/1qdj47).
+Current campaign and booking states were updated on **9 November 2026**. See [the 2027 ad composition notes](docs/assets/2027-al-promotion.md).
 
-The O/L 20 Day Plan appears first, with a programme popup covering its Rs. 3,000 total fee, eight short notes, theory sessions and past-paper practice. Regular 2027 A/L, 2028 A/L and O/L cards open WhatsApp enquiries for details and timetables.
+Every public page highlights **2027 A/L ICT enrolment** in a portrait-led popup after four seconds, once per browsing session. The floating “2027 A/L · Enrolment open” button reopens it. It waits while another dialog is open or a field is being edited. The ad, hero notice, featured class and A/L page share `AL_2027.registrationUrl`, a WhatsApp enquiry addressed to Mr. Sayuru with the 2027 exam year.
+
+The featured **2027 A/L** class appears first, followed by 2028 A/L and regular O/L enquiries. The **20 Day Plan is fully booked** and appears last as a reference card. Its facts and details popup remain available, but registration is closed and its previous WhatsApp registration link is no longer published. Its detail-page offer uses `SoldOut`.
 
 ![O/L 20 Day Plan and regular A/L and O/L class enquiries](docs/screenshots/online-classes.png)
 
@@ -110,10 +126,10 @@ The O/L 20 Day Plan appears first, with a programme popup covering its Rs. 3,000
 | --- | --- |
 | Personal branding | Sayuru's portrait, SA monogram, qualifications, Codezela role and contact links |
 | Programmes | Separate A/L and O/L ICT cards with contextual WhatsApp enquiries |
-| Learning features | Theory and revision, paper practice and the 20 Day Plan |
+| Learning features | Featured 2027 A/L class, theory and revision, and paper practice |
 | Teacher profile | Updated square graduation photograph and an automatically typed terminal presentation |
-| Online classes | O/L 20 Day Plan details and registration, plus 2027 A/L, 2028 A/L and O/L timetable enquiries |
-| Programme promotion | Dismissible 20 Day F to A Plan ad after four seconds, once per session, with a shared campaign WhatsApp link |
+| Online classes | Open 2027 A/L enrolment first; 2028 A/L and O/L enquiries; fully booked 20 Day Plan details |
+| Programme promotion | Dismissible 2027 A/L enrolment ad after four seconds, once per session, using the teacher portrait and shared WhatsApp enquiry |
 | Student reviews | 15 owner-supplied reviews with names and cities, pausable scrolling rows and a read-all dialog |
 | FAQs and feedback | Wide FAQ accordion with WhatsApp support; separate feedback form with validation, rating and an email draft |
 | Navigation | Desktop navigation, a mobile menu and Lenis anchor scrolling |
@@ -228,9 +244,9 @@ ict-with-sayuru/
 | Route | Responsibility |
 | --- | --- |
 | `/` | Server entry injects homepage JSON-LD, then renders the client landing-page composition |
-| `/al-ict` | Online A/L ICT details for 2027/2028, questions and class enquiries |
+| `/al-ict` | Open 2027 A/L ICT enrolment, questions and WhatsApp joining enquiry; 2028 enquiries retained |
 | `/ol-ict` | O/L ICT options, revision guidance and class enquiries |
-| `/ol-20-day-plan` | Full plan details, confirmed price, inclusions and campaign registration |
+| `/ol-20-day-plan` | Fully booked status, retained price/inclusions, no registration CTA and sold-out offer |
 | `/about-sayuru-amarasinghe` | Teacher background, qualifications, programmes and contact information |
 | `/privacy-policy` | English privacy policy with its own metadata and breadcrumbs |
 | `/refund-policy` | English refund content with its own metadata and breadcrumbs |
@@ -249,7 +265,7 @@ ict-with-sayuru/
 | Hero portrait or responsive image sizing | `Hero.tsx` and matching preload hints in `app/page.tsx` |
 | A/L and O/L programme cards | `Features.tsx`; keep matching course data in `lib/seo.ts` |
 | Class enquiries and O/L 20 Day Plan | `ClassLocations.tsx`, `lib/programmes.ts` |
-| Timed campaign promotion | `ProgrammePromotion.tsx`, mounted in the root layout on public routes; reset `sayuru:20-day-plan-promotion:v1` in session storage to preview again |
+| Timed campaign promotion | `ProgrammePromotion.tsx`, mounted in the root layout on public routes; reset `sayuru:2027-al-promotion:v1` in session storage to preview again |
 | Animated profile presentation | `AboutTeacher.tsx` and `ui/macbook-terminal.tsx` |
 | Student reviews | `public/comments/comments.json` and `Testimonials.tsx` |
 | FAQs, WhatsApp support or feedback | `Faqs.tsx` and `FeedbackSection.tsx` |
@@ -321,6 +337,8 @@ Push the intended commit to GitHub, then import **`sayuru-akash/ict-with-sayuru`
 A local commit, a Git push, a successful build and a verified live deployment are separate outcomes. Writing documentation does not connect Vercel, change DNS or publish the site.
 
 ## Verification and current limits
+
+**Campaign switch verified, 9 November 2026:** 2027 A/L is the first highlighted class and the active hero/popup campaign. The O/L plan is fully booked, has no registration CTA and uses sold-out offer metadata. Lint, types, production build and eight-route SEO checks passed. Browser tests confirmed the popup on all eight public routes after about 4.4 seconds, once per new campaign session, with manual reopening and a working details link. The previous campaign session flag does not suppress it. Dialog containment, visible close controls and reachable registration were checked at 320, 390, 768 and 1440 pixels. Actual WhatsApp link activation was intercepted locally; no message was sent. Documentation captures were refreshed for the affected screens.
 
 **SEO verification, 5 November 2026:** lint, type checking, production build and the expanded eight-route HTTP SEO gate passed. Playwright verified the four detail pages at 320, 390, 768 and 1440 pixels, working navigation, native questions, image loading and preserved automatic promotion. Content and questions also worked without JavaScript. Lighthouse 13.6 mobile lab scores were SEO/accessibility/best practices 100 on both the homepage and O/L page; performance was 87 and 100 respectively. Homepage simulated LCP was 4.1 s, so a passing SEO score must not be presented as passing field Core Web Vitals. See [the full evidence and remaining steps](docs/SEO.md).
 

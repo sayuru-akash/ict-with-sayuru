@@ -50,9 +50,11 @@ for (const route of routes) {
     assert(/<a[^>]*href="#flow"[^>]*>\s*Join Online Classes/.test(html), "Hero join button must lead to the class section");
     const classSection = html.match(/<section id="flow"[\s\S]*?<\/section>/)?.[0] || "";
     const classTitles = [...classSection.matchAll(/<h3[^>]*>(.*?)<\/h3>/gs)].map(([, text]) => decode(text));
-    assert.deepEqual(classTitles, ["O/L ICT 20 Day Plan", "2027 A/L ICT - Online", "2028 A/L ICT - Online", "O/L ICT - Online"], "Class cards must show the plan first and the three current enquiry options");
+    assert.deepEqual(classTitles, ["2027 A/L ICT - Online", "2028 A/L ICT - Online", "O/L ICT - Online", "O/L ICT 20 Day Plan"], "Class cards must highlight 2027 first, retain other enquiries, and show the closed plan last");
     assert(!classSection.includes("2026 A/L") && !classSection.includes("View Class"), "Retired A/L card and schedule controls must stay absent");
     assert(classSection.includes("Rs. 3,000"), "20 Day Plan must show the owner-supplied total fee");
+    assert(classSection.includes("Fully booked") && classSection.includes("Enrolment open"), "Both booking states must be visible");
+    assert(html.includes("2027 A/L ICT Registration Open Now") && !html.includes("20 Day Plan Registration Open Now"), "Hero notice must promote the open 2027 intake");
     assert(!html.includes('id="results"') && !html.includes('href="#results"'), "Removed results section must stay absent");
     for (const path of learningRoutes) assert(html.includes(`href="${path}"`), `Homepage must link to ${path}`);
     assert(/A\/L.*O\/L/.test(title) && /ICT.*Sri Lanka/.test(title), "Homepage title must describe the exam levels and country");
@@ -70,7 +72,10 @@ for (const route of routes) {
     if (route === "/ol-20-day-plan") {
       assert.equal(courses[0].offers.price, 3000);
       assert.equal(courses[0].offers.priceCurrency, "LKR");
-      assert.equal(courses[0].offers.url, "https://wa.link/1qdj47");
+      assert.equal(courses[0].offers.url, `${origin}/ol-20-day-plan`);
+      assert.equal(courses[0].offers.availability, "https://schema.org/SoldOut");
+      assert(title.includes("Fully Booked") && html.includes("Registration is closed"), "Plan status must be clear in metadata and visible content");
+      assert(!html.includes("https://wa.link/1qdj47"), "Closed plan must not expose its old registration link");
       assert(html.includes("8 short notes") && html.includes("5 years"), "Plan must include the owner-supplied study materials");
     } else {
       assert(courses.every(course => !course.offers), `${route}: don't invent fees for regular classes`);
@@ -79,6 +84,12 @@ for (const route of routes) {
   } else {
     assert.equal(courses.length, 0, `${route}: legal pages must not contain course markup`);
     assert(nodes.some(node => node["@type"] === "WebPage" && node.breadcrumb?.itemListElement?.length === 2));
+  }
+  assert(!html.includes("https://wa.link/1qdj47"), `${route}: retired campaign registration link must stay unpublished`);
+  if (route === "/al-ict") {
+    assert(title.includes("2027") && html.includes("Enrolment open"), "A/L page must focus on the open 2027 intake");
+    const registrationLinks = [...html.matchAll(/<a\s[^>]*>/g)].map(([tag]) => attributes(tag)).filter(tag => tag.href?.startsWith("https://wa.me/94712883835?text="));
+    assert(registrationLinks.some(tag => decodeURIComponent(tag.href).includes("Hi Mr. Sayuru, I would like to enrol in the 2027 A/L ICT online class.")), "2027 CTA must use the correct teacher and exam-year enquiry");
   }
   const person = nodes.find(node => node["@type"] === "Person");
   assert.equal(person.url, `${origin}/about-sayuru-amarasinghe`);

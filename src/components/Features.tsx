@@ -3,9 +3,10 @@
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { CalendarDays, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import { SectionHeader } from "@/components/ui/section-header";
 import { loadTgsPlayer, useInViewObserver } from "@/lib/utils";
+import { AL_2027 } from "@/lib/programmes";
 import { SITE } from "@/lib/site";
 
 const BLUE_DARK = "#2563EB";
@@ -193,56 +194,28 @@ function PaperIllustration() {
   );
 }
 
-function TwentyDayPlanIllustration() {
+function ALClassIllustration() {
   return (
-    <div
-      className="relative flex h-full w-full items-center justify-center overflow-hidden"
-      style={{
-        background: `linear-gradient(135deg, ${BLUE_DARK}, ${BLUE_MID} 55%, ${BLUE_LIGHT})`,
-      }}
-      aria-hidden="true"
-    >
+    <div className="relative flex h-full w-full items-center justify-center overflow-hidden bg-gradient-to-br from-blue-700 via-blue-600 to-sky-400" aria-hidden="true">
       <SparkleDots />
-      <motion.div
-        className="relative w-[176px] rounded-xl bg-white p-2.5 shadow-xl"
-        whileHover={{ scale: 1.04, rotate: -2 }}
-        whileTap={{ scale: 0.97 }}
-        transition={{ type: "spring", stiffness: 260, damping: 18 }}
-      >
-        <span className="absolute -top-2 left-10 h-4 w-2 rounded-full bg-blue-200" />
-        <span className="absolute -top-2 right-10 h-4 w-2 rounded-full bg-blue-200" />
-        <div className="mb-2 flex items-center justify-between border-b border-blue-100 pb-2">
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-xl font-extrabold leading-none text-blue-600">20</span>
-            <span className="text-[8px] font-bold tracking-widest text-slate-500">DAY PLAN</span>
-          </div>
-          <CalendarDays className="h-4 w-4 text-blue-500" strokeWidth={1.8} />
-        </div>
-        <div className="grid grid-cols-5 gap-1">
-          {Array.from({ length: 20 }, (_, index) => (
-            <span
-              key={index}
-              className={`flex h-4 items-center justify-center rounded text-[9px] font-bold ${
-                index === 19 ? "bg-blue-600 text-white shadow-sm" : "bg-blue-50 text-blue-600"
-              }`}
-            >
-              {index + 1}
-            </span>
-          ))}
-        </div>
-      </motion.div>
+      <div className="absolute h-32 w-44 rotate-6 rounded-2xl border border-white/20 bg-white/10" />
+      <div className="relative rounded-2xl border border-white/70 bg-white px-8 py-5 text-center shadow-xl">
+        <span className="block text-[10px] font-bold tracking-[0.2em] text-blue-700">ADVANCED LEVEL</span>
+        <span className="my-1 block text-5xl font-black tracking-tighter text-blue-600">2027</span>
+        <span className="block text-xs font-bold text-slate-700">ICT · ONLINE</span>
+      </div>
     </div>
   );
 }
 
 const FEATURES_LIST = [
   {
-    title: "20 Day Plan",
+    title: "2027 A/L ICT",
     description:
-      "දින 20ක සැලැස්මක් ඔස්සේ ICT විභාගයට සූදානම් වන්න.",
-    Illustration: TwentyDayPlanIllustration,
+      "2027 උසස් පෙළ ICT සඳහා දැන් ලියාපදිංචි වන්න.",
+    Illustration: ALClassIllustration,
     animation: "",
-    emoji: "🗓️",
+    emoji: "🎓",
     span: "lg:col-span-2",
   },
   {
@@ -330,7 +303,7 @@ export function Features() {
         />
         <section id="programmes" aria-label="A/L and O/L ICT programmes" className="mb-8 grid scroll-mt-28 gap-5 sm:grid-cols-2">
           {[
-            { id: "al-ict", level: "A/L", name: "Advanced Level ICT", sinhala: "උසස් පෙළ ICT", description: "Theory, revision and past-paper practice for G.C.E. A/L ICT." },
+            { id: "al-ict", level: "A/L", name: "Advanced Level ICT", sinhala: "උසස් පෙළ ICT", description: "2027 A/L ICT enrolment is open. Theory, revision and past-paper practice." },
             { id: "ol-ict", level: "O/L", name: "Ordinary Level ICT", sinhala: "සාමාන්‍ය පෙළ ICT", description: "Online ICT classes for G.C.E. O/L students. Ask about lessons and the class timetable." },
           ].map(programme => (
             <article key={programme.id} id={programme.id} className="scroll-mt-28 rounded-3xl border border-blue-100 bg-blue-50/60 p-6 sm:p-8">
@@ -339,13 +312,13 @@ export function Features() {
               <p lang="si" className="mt-1 text-lg font-medium text-blue-600">{programme.sinhala}</p>
               <p lang="en" className="mt-3 max-w-md text-sm leading-relaxed text-slate-600">{programme.description}</p>
               <Link href={`/${programme.id}`} className="mt-5 mr-5 inline-flex text-sm font-semibold text-blue-700 underline decoration-blue-200 underline-offset-4 hover:text-blue-500">Explore {programme.level} ICT classes</Link>
-              <a href={`${SITE.whatsapp}?text=${encodeURIComponent(`${SITE.messageGreeting} I would like to know about ${programme.level} ICT online classes and the timetable.`)}`} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-500">
+              <a href={programme.id === "al-ict" ? AL_2027.registrationUrl : `${SITE.whatsapp}?text=${encodeURIComponent(`${SITE.messageGreeting} I would like to know about ${programme.level} ICT online classes and the timetable.`)}`} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-blue-700 hover:text-blue-500">
                 Ask about {programme.level} ICT <span aria-hidden="true">↗</span>
               </a>
             </article>
           ))}
         </section>
-        <p className="mb-6 text-sm text-slate-600">Preparing for O/L ICT? <Link href="/ol-20-day-plan" className="font-semibold text-blue-700 underline decoration-blue-200 underline-offset-4">Explore the 20 Day F to A Plan, inclusions and fee</Link>.</p>
+        <p className="mb-6 text-sm text-slate-600">2027 A/L ICT enrolment is open. <Link href="/al-ict" className="font-semibold text-blue-700 underline decoration-blue-200 underline-offset-4">Explore the class and contact us to join</Link>.</p>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-6">
           {FEATURES_LIST.map((feature, index) => (
             <FeatureCard key={feature.title} index={index} {...feature} />

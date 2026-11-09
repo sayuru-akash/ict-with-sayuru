@@ -7,6 +7,7 @@ import {
   type LearningPage as PageContent,
 } from "@/lib/learning-pages";
 import { learningPageJsonLd } from "@/lib/seo";
+import { AL_2027, OL_TWENTY_DAY_PLAN as PLAN } from "@/lib/programmes";
 import { SITE } from "@/lib/site";
 
 const textLink =
@@ -14,6 +15,8 @@ const textLink =
 
 // Content stays in the server-rendered HTML. Only the shared navigation is interactive.
 export function LearningPage({ page }: { page: PageContent }) {
+  const isClosedPlan = page.isPlan && PLAN.enrolmentStatus === "fully-booked";
+  const externalEnquiry = page.enquiry.startsWith("https://");
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <StructuredData data={learningPageJsonLd(page)} />
@@ -39,7 +42,11 @@ export function LearningPage({ page }: { page: PageContent }) {
         <header className="grid items-center gap-8 rounded-3xl border border-blue-100 bg-blue-50/60 p-6 sm:p-10 lg:grid-cols-[1fr_280px]">
           <div className="min-w-0">
             <p className="mb-4 text-xs font-bold tracking-widest text-blue-700 uppercase">
-              Sayuru ICT · Online learning
+              {isClosedPlan
+                ? PLAN.statusLabel
+                : page.path === AL_2027.detailsUrl
+                  ? "2027 A/L · Enrolment open"
+                  : "Sayuru ICT · Online learning"}
             </p>
             <h1 className="max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-slate-900 sm:text-5xl">
               {page.heading}
@@ -50,10 +57,18 @@ export function LearningPage({ page }: { page: PageContent }) {
             <p className="mt-4 max-w-2xl leading-7 text-slate-600">
               {page.intro}
             </p>
+            {isClosedPlan && (
+              <p
+                role="note"
+                className="mt-5 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm font-semibold leading-6 text-amber-900"
+              >
+                {PLAN.enrolmentMessage}
+              </p>
+            )}
             <a
               href={page.enquiry}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={externalEnquiry ? "_blank" : undefined}
+              rel={externalEnquiry ? "noopener noreferrer" : undefined}
               className="mt-6 inline-flex max-w-full items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600"
             >
               {page.cta}
@@ -206,16 +221,19 @@ export function LearningPage({ page }: { page: PageContent }) {
           aria-label="Class enquiries"
         >
           <h2 className="text-2xl font-bold">
-            Ready to discuss your ICT class?
+            {isClosedPlan
+              ? "This batch is fully booked"
+              : "Ready to discuss your ICT class?"}
           </h2>
           <p className="mt-3 max-w-2xl leading-7 text-blue-50">
-            Contact us with your exam year and learning needs. Confirm the
-            timetable, fee and joining instructions for your chosen programme.
+            {isClosedPlan
+              ? "Registration for the 20 Day Plan is closed. Explore the current class options, or contact us about regular O/L lessons."
+              : "Contact us with your exam year and learning needs. Confirm the timetable, fee and joining instructions for your chosen programme."}
           </p>
           <a
             href={page.enquiry}
-            target="_blank"
-            rel="noopener noreferrer"
+            target={externalEnquiry ? "_blank" : undefined}
+            rel={externalEnquiry ? "noopener noreferrer" : undefined}
             className="mt-5 inline-flex rounded-full bg-white px-6 py-3 text-sm font-bold text-blue-700 hover:bg-blue-50"
           >
             {page.cta}
