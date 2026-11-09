@@ -6,6 +6,8 @@ Updated 9 November 2026 at the owner's request. This replaces the active 20 Day 
 
 The full automatic dialog retains the site's blue/white design, four-second delay, one-display-per-session rule and persistent reopening control. The new creative uses a large live HTML **2027 / A/L ICT** title, an enrolment-open badge, Sinhala introduction, theory/revision/past-paper chips and Sayuru's existing graduation portrait. The image is shown in a responsive frame; the source files and facial likeness were not changed. No new AI image was generated for this campaign.
 
+The portrait caption shows both qualifications from `SITE.qualifications`: the completed BSc and **(Reading) MSc in IT & Cyber Security (UK)**. Keep the reading status explicit.
+
 Portrait sources: `public/images/sayuru-amarasinghe-480.avif`, `sayuru-amarasinghe-768.avif` and matching WebP fallbacks. These are the existing hero portrait derivatives. Keep the original supplied photographs and earlier generation provenance.
 
 The primary ad opens `AL_2027.registrationUrl` from `src/lib/programmes.ts`, using the existing WhatsApp number with a prepared message beginning “Hi Mr. Sayuru,” and explicitly asking to enrol for 2027. The secondary link opens `/al-ict`. No fee, start date, timetable, seat count or guarantee is included.

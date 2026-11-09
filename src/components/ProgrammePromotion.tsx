@@ -167,9 +167,11 @@ export function ProgrammePromotion() {
                 </picture>
                 <div className="relative border-t border-white/15 bg-blue-950/50 px-4 py-3">
                   <p className="text-sm font-bold text-white">{SITE.name}</p>
-                  <p className="mt-1 text-[10px] leading-4 text-white">
-                    {SITE.qualifications[0]}
-                  </p>
+                  {SITE.qualifications.map((qualification) => (
+                    <p key={qualification} className="mt-1 text-[10px] leading-4 text-white">
+                      {qualification}
+                    </p>
+                  ))}
                 </div>
               </div>
             </div>
