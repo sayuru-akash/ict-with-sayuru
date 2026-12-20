@@ -160,6 +160,7 @@ const FOOTER_NAVIGATION = [
 
 const FOOTER_SOCIALS = [
   { href: SITE.facebook, label: "Facebook" },
+  { href: SITE.instagram, label: "Instagram" },
   { href: SITE.whatsapp, label: "WhatsApp" },
 ];
 

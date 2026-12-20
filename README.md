@@ -214,7 +214,8 @@ Set the API value to an **owned backend origin**, without a trailing `/api` path
 | Role | CEO at Codezela Technologies |
 | Email | [contact@sayuru.me](mailto:contact@sayuru.me) |
 | Phone / WhatsApp | [071 288 3835](https://wa.me/94712883835) |
-| Facebook | [facebook.com/ict.sayuru.me](https://www.facebook.com/ict.sayuru.me) |
+| Facebook | [facebook.com/ict.by.sayuru.me](https://www.facebook.com/ict.by.sayuru.me) |
+| Instagram | [instagram.com/ict.by.sayuru.me](https://www.instagram.com/ict.by.sayuru.me) |
 
 The MSc is ongoing, not a completed qualification. The website's public contact details are intentional content, not secret environment values.
 
@@ -261,7 +262,7 @@ ict-with-sayuru/
 
 | Change | Start here |
 | --- | --- |
-| Name, qualifications, email, phone or Facebook | `src/lib/site.ts`, then check page-specific copy and metadata |
+| Name, qualifications, email, phone, Facebook or Instagram | `src/lib/site.ts`, then check page-specific copy and metadata |
 | Hero portrait or responsive image sizing | `Hero.tsx` and matching preload hints in `app/page.tsx` |
 | A/L and O/L programme cards | `Features.tsx`; keep matching course data in `lib/seo.ts` |
 | Class enquiries and O/L 20 Day Plan | `ClassLocations.tsx`, `lib/programmes.ts` |

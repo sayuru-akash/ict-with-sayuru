@@ -35,7 +35,7 @@ Read `src/lib/site.ts` for current public values. At the time of writing:
 - BSc (Hons) Software Engineering (UK).
 - **(Reading)** MSc in IT & Cyber Security (UK), not a completed MSc.
 - CEO at Codezela Technologies.
-- `contact@sayuru.me`, `071 288 3835`, Facebook `ict.sayuru.me`.
+- `contact@sayuru.me`, `071 288 3835`, Facebook `ict.by.sayuru.me`, Instagram `ict.by.sayuru.me`.
 - Prepared WhatsApp enquiries and feedback email drafts use `SITE.messageGreeting` ("Hi Mr. Sayuru,"). The login preview notice also addresses Mr. Sayuru. Keep the public name, branding, titles and metadata as Sayuru Amarasinghe.
 
 Do not substitute the previous template teacher's identity, degree, achievements, contacts, domain or backend. Identity edits must consider `site.ts`, `seo.ts`, relevant page copy, assets and the manifest together; not every string is centralized yet.

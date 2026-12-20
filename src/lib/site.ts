@@ -7,7 +7,8 @@ export const SITE = {
   phone: "071 288 3835",
   phoneHref: "+94712883835",
   whatsapp: "https://wa.me/94712883835",
-  facebook: "https://www.facebook.com/ict.sayuru.me",
+  facebook: "https://www.facebook.com/ict.by.sayuru.me",
+  instagram: "https://www.instagram.com/ict.by.sayuru.me",
   qualifications: [
     "BSc (Hons) Software Engineering (UK)",
     "(Reading) MSc in IT & Cyber Security (UK)",

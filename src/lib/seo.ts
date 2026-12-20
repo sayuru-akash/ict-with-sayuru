@@ -64,7 +64,7 @@ export const SITE_JSON_LD = {
       image: `${SITE.url}${SOCIAL_IMAGE}`,
       description: "Online G.C.E. Advanced Level and Ordinary Level ICT classes with Sayuru Amarasinghe in Sri Lanka.",
       email: SITE.email, telephone: SITE.phoneHref,
-      sameAs: [SITE.facebook],
+      sameAs: [SITE.facebook, SITE.instagram],
       areaServed: { "@type": "Country", name: "Sri Lanka" },
       contactPoint: {
         "@type": "ContactPoint", contactType: "Class registration", telephone: SITE.phoneHref,
@@ -81,7 +81,7 @@ export const SITE_JSON_LD = {
       description: `${SITE.qualifications.join(". ")}. ${SITE.role}.`,
       hasCredential: { "@type": "EducationalOccupationalCredential", name: SITE.qualifications[0], credentialCategory: "degree" },
       knowsAbout: ["Information and Communication Technology", "Software Engineering", "Cyber Security"],
-      sameAs: [SITE.facebook],
+      sameAs: [SITE.facebook, SITE.instagram],
       worksFor: { "@type": "Organization", name: "Codezela Technologies", url: "https://codezela.com" },
     },
     {

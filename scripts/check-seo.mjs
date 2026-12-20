@@ -91,7 +91,15 @@ for (const route of routes) {
     const registrationLinks = [...html.matchAll(/<a\s[^>]*>/g)].map(([tag]) => attributes(tag)).filter(tag => tag.href?.startsWith("https://wa.me/94712883835?text="));
     assert(registrationLinks.some(tag => decodeURIComponent(tag.href).includes("Hi Mr. Sayuru, I would like to enrol in the 2027 A/L ICT online class.")), "2027 CTA must use the correct teacher and exam-year enquiry");
   }
+  const organization = nodes.find(node => node["@type"] === "EducationalOrganization");
   const person = nodes.find(node => node["@type"] === "Person");
+  const expectedSocials = ["https://www.facebook.com/ict.by.sayuru.me", "https://www.instagram.com/ict.by.sayuru.me"];
+  assert.deepEqual(organization?.sameAs, expectedSocials, `${route}: organization sameAs must list Facebook and Instagram`);
+  assert.deepEqual(person?.sameAs, expectedSocials, `${route}: person sameAs must list Facebook and Instagram`);
+  for (const socialUrl of expectedSocials) {
+    assert(html.includes(`href="${socialUrl}"`), `${route}: footer must link to ${socialUrl}`);
+  }
+  assert(!html.includes("facebook.com/ict.sayuru.me"), `${route}: old Facebook URL must not appear`);
   assert.equal(person.url, `${origin}/about-sayuru-amarasinghe`);
   assert(!JSON.stringify(person.hasCredential).includes("MSc"), "Ongoing MSc must not be an awarded credential");
   assert(!metaTags.some(tag => tag.name === "keywords"), "Avoid keyword stuffing metadata");
